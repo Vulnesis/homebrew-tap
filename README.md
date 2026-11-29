@@ -11,8 +11,8 @@ Homebrew formulae for Vulnesis tools.
 ## Installation
 
 ```bash
-brew tap vulnetix/tap
-brew install vulnetix      # CLI
+brew tap vulnesis/tap
+brew install vulnesis      # CLI
 brew install belai         # Belai, the open source coding harness
 brew install vvd-search    # Interactive TUI
 ```
@@ -20,15 +20,19 @@ brew install vvd-search    # Interactive TUI
 Or without tapping first:
 
 ```bash
-brew install vulnetix/tap/vulnetix
-brew install vulnetix/tap/belai
+brew install vulnesis/tap/vulnesis
+brew install vulnesis/tap/belai
 ```
+
+The CLI formula was `vulnetix` until 4.27.0. It is now `vulnesis`, restarted at 0.0.1:
+`brew upgrade` moves an existing `vulnetix` install to it (`formula_renames.json`), and the
+command is `vulnesis`.
 
 ## Available formulae
 
 | Formula | Description |
 |---------|-------------|
-| vulnetix | Scan dependencies, code, secrets, IaC and containers, and query the Vulnesis VDB |
+| vulnesis | Scan dependencies, code, secrets, IaC and containers, and query the Vulnesis VDB |
 | belai | Role-managed, injection-safe LLM coding harness |
 | keleustes | Desktop Software Factory that coordinates belai hosts |
 | crit-validate | Validate CVEListv5 records with embedded CRIT data |
