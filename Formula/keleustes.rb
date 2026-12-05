@@ -1,28 +1,28 @@
 class Keleustes < Formula
   desc "Desktop Software Factory that coordinates belai hosts"
   homepage "https://github.com/Vulnesis/keleustes"
-  version "0.1.0-rc.6"
+  version "0.1.0-rc.7"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-darwin-arm64"
-      sha256 "7b5921fdc48111d8009162227184c2870574728ce83292c070619dd36d8acce7"
+      sha256 "2caaaa898a417ac3812fc6ee13c54c4f11c364da74e133fd2df8f1e9127dc807"
     end
     on_intel do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-darwin-amd64"
-      sha256 "e5cff8812dc58cbe006e9e39b36ee4dd25beec4a92c70b3745df63ce3cd1411b"
+      sha256 "80b54e12704af44d5276c501546b13eab378be8b6cd88465e2c436f87d5dee91"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-linux-arm64"
-      sha256 "4e2e2f7f37b5ed439bdb1e90198648663a411bd1b89f5fa79fd54bf569f3ba5a"
+      sha256 "bfd7769b06dc69dbb2eb65da2a318ce336cfcb80032fa7e0a0fd6623cff985ef"
     end
     on_intel do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-linux-amd64"
-      sha256 "d91d61749a7b30d4d4efaf2ba194ac50afda17bcfe8587ae85c5ae16f2e884df"
+      sha256 "a429009f3245fb20471fb84adb56e524ffa7fc858e898144181fbad838ada0a6"
     end
   end
 
