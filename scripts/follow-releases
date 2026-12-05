@@ -34,7 +34,16 @@ for f in "${files[@]}"; do
   repo=$(grep -oE 'github\.com/[^/]+/[^/]+/releases/download' "$f" | head -n1 | cut -d/ -f2,3)
   [ -n "$repo" ] || { echo "$name: no release URL; skipped"; continue; }
   cur=$(sed -n 's/^ *version "\([^"]*\)".*/\1/p' "$f" | head -n1)
-  tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null || true)
+  # A formula on a pre-release follows pre-releases: releases/latest skips
+  # them, so a project with only pre-releases has none (keleustes sat at
+  # 0.1.0-rc.3 past rc.5). gh prints a failed call's error body on stdout,
+  # so a failure must leave tag empty rather than holding that JSON.
+  if [[ $cur == *-* ]]; then
+    tag=$(gh api "repos/$repo/releases?per_page=30" \
+      --jq '[.[] | select(.draft | not)] | first | .tag_name // empty' 2>/dev/null) || tag=""
+  else
+    tag=$(gh api "repos/$repo/releases/latest" --jq .tag_name 2>/dev/null) || tag=""
+  fi
   [ -n "$tag" ] || { echo "$name: $repo has no latest release"; continue; }
   new=${tag#v}
   if [ "$new" = "$cur" ]; then echo "$name: at $cur"; continue; fi
