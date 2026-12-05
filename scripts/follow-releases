@@ -57,14 +57,16 @@ for f in "${files[@]}"; do
 
   tmp=$(mktemp)
   ok=true
-  url_re='releases/download/v#[{]version[}]/([A-Za-z0-9._-]+)"'
+  # A resource block names the formula's version as #{Class.version}: inside
+  # it, #{version} is the resource's own (unset) version.
+  url_re='releases/download/v#[{]([A-Z][A-Za-z0-9]*[.])?version[}]/([A-Za-z0-9._-]+)"'
   sha_re='^([[:space:]]*)sha256 "'
   # `|| [ -n "$line" ]` keeps a last line with no newline after it: without
   # it, belai.rb lost its closing `end` (2026-11-24, b885096a).
   while IFS= read -r line || [ -n "$line" ]; do
     printf '%s\n' "$line" >> "$tmp"
     if [[ $line =~ $url_re ]]; then
-      asset=${BASH_REMATCH[1]}
+      asset=${BASH_REMATCH[2]}
       sum=$(awk -v a="$asset" '$2 == a || $2 == "*" a { print $1 }' <<<"$sums")
       if [ ${#sum} -ne 64 ]; then echo "::warning::$name: no checksum for $asset in $tag"; ok=false; break; fi
       IFS= read -r next
