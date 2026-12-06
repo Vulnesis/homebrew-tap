@@ -1,7 +1,7 @@
 class Belai < Formula
   desc "Role-managed, injection-safe LLM coding harness"
   homepage "https://github.com/Vulnesis/belai"
-  version "0.2.6"
+  version "0.2.7"
   # belai restarted its versions at 0.0.1 (the retired line ran to 0.176.3); the
   # scheme makes 0.0.1 newer than an installed 0.1xx, so brew upgrade moves it.
   version_scheme 1
@@ -10,22 +10,22 @@ class Belai < Formula
   on_macos do
     on_arm do
       url "https://github.com/Vulnesis/belai/releases/download/v#{version}/belai-bert-guardrails-darwin-arm64"
-      sha256 "7cf37ba4a437df664cea29db1b158d178a5e67594acd14e43e7daa9eda6b9454"
+      sha256 "0d13773d4592097570d47695ab8ad47083466d498dfc8ce7ba60045a7949adf8"
     end
     on_intel do
       url "https://github.com/Vulnesis/belai/releases/download/v#{version}/belai-bert-guardrails-darwin-amd64"
-      sha256 "04f8fe637e37707f53f0744061abed7e990fdef059b9ca07894e0a281e7e98d8"
+      sha256 "04b450d5c5ec5f5c198f1deedd3e98792ef82376c18a4fab2d4bb940c65c49ad"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Vulnesis/belai/releases/download/v#{version}/belai-bert-guardrails-linux-arm64"
-      sha256 "572bf03d59d5067cd4b2d633937b3d3a496becda4b649828ba0e10de03eb9957"
+      sha256 "3f9b3e94e27f15989a2c1f49c5b326ff2497cf177d6bb59ddb03872d0122fa29"
     end
     on_intel do
       url "https://github.com/Vulnesis/belai/releases/download/v#{version}/belai-bert-guardrails-linux-amd64"
-      sha256 "2db2e6b406af6395cdc7cb86745514fa253008d2bceae31927980a4d7de3738f"
+      sha256 "3e061ffb15ac21bbab0a90fab1d68c922a81f8f6f5d80c090dcf5b5f22992558"
     end
   end
 
