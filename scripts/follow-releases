@@ -27,6 +27,16 @@ ready() {
   fi
 }
 
+# older <a> <b>: version a sorts before b. A pre-release (1.0.0-rc.1) sorts
+# before its release because `-` becomes `~`, which sort -V puts first. The
+# `~` is quoted: unquoted in ${v/-/~}, bash 5.2+ expands it to $HOME, so
+# 0.1.0-rc.14 read as 0.1.0/home/runnerrc.14, newer than 0.1.0, and Keleustes
+# v0.1.0 was never followed (2026-12-06).
+older() {
+  local a=${1/-/"~"} b=${2/-/"~"}
+  [ "$a" != "$b" ] && [ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | head -n1)" = "$a" ]
+}
+
 files=("$@")
 [ ${#files[@]} -gt 0 ] || files=(Formula/*.rb)
 for f in "${files[@]}"; do
@@ -47,8 +57,7 @@ for f in "${files[@]}"; do
   [ -n "$tag" ] || { echo "$name: $repo has no latest release"; continue; }
   new=${tag#v}
   if [ "$new" = "$cur" ]; then echo "$name: at $cur"; continue; fi
-  # A pre-release (1.0.0-rc.1) sorts before its release: `-` becomes `~`.
-  if [ "$(printf '%s\n%s\n' "${cur/-/~}" "${new/-/~}" | sort -V | tail -n1)" = "${cur/-/~}" ]; then
+  if ! older "$cur" "$new"; then
     echo "$name: $cur is newer than $repo latest $new; left alone"; continue
   fi
   if ! ready "$repo" "$tag"; then echo "$name: $repo $tag is not ready (canary)"; continue; fi
