@@ -1,5 +1,5 @@
 version: 1
-runner: vulnetix-local
+runner: vulnesis-cf
 triggers: push
 sast: none
 sca: none
