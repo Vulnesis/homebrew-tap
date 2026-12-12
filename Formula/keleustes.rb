@@ -1,26 +1,26 @@
 class Keleustes < Formula
   desc "Desktop Software Factory that coordinates belai hosts"
   homepage "https://github.com/Vulnesis/keleustes"
-  version "0.6.0"
+  version "0.7.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-darwin-arm64"
-      sha256 "20b9b77dd779a9bf66ea6237e7d84143b2971df052213f2fbfa7be69a30ab48f"
+      sha256 "b19fe18caf4448680fba1bb68cd221c5d4b59dcb00f21238bd42bbb1222e169f"
 
       resource "kls-broker" do
         url "https://github.com/Vulnesis/keleustes/releases/download/v#{Keleustes.version}/kls-broker-darwin-arm64"
-        sha256 "fb7e06016ac0312aff94eb329aa3ba0b877c1e7b17da8db9a38aa285bfdce8e2"
+        sha256 "49bc4402d2e10e84727b9f658037fa91858829e3f18d50b6318ddd87f54fcd7f"
       end
     end
     on_intel do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-darwin-amd64"
-      sha256 "55594340cac8e0ebd8356b40f9070640e7c71334a035cf4f8961ef3d9ed141d0"
+      sha256 "c936a7713f6bc36c98f6f0306e6a3e9517bc18099ed112e11ed3bdfb5443d736"
 
       resource "kls-broker" do
         url "https://github.com/Vulnesis/keleustes/releases/download/v#{Keleustes.version}/kls-broker-darwin-amd64"
-        sha256 "955bcfb986936b830646637b4c580c25adf033fa40c8805ab3c951c200a0d756"
+        sha256 "2f0ca81c780044695b8d222b48411d28553f2cc421eb87360ba2726be29ad421"
       end
     end
   end
@@ -28,20 +28,20 @@ class Keleustes < Formula
   on_linux do
     on_arm do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-linux-arm64"
-      sha256 "7e851ce6f929d1d4067ac5e0c4d89230d07ad350356c7b5909cf5c275d7c1147"
+      sha256 "11b5985fb7f463a6a4573fedc996cdd9112f48ac379bfa54853d9ef619f54f58"
 
       resource "kls-broker" do
         url "https://github.com/Vulnesis/keleustes/releases/download/v#{Keleustes.version}/kls-broker-linux-arm64"
-        sha256 "54edc0ff711408623fdc45163affdff8223c738b0aa25aeeb21c8e2237fdd121"
+        sha256 "14dbcf744db5081fbec840a29ee4a58e89662983314a1ce88e4410737d2ef0e4"
       end
     end
     on_intel do
       url "https://github.com/Vulnesis/keleustes/releases/download/v#{version}/keleustes-linux-amd64"
-      sha256 "4e913ba55c1d359b7e40004569bd8016dcb03226405a4321373f5d3d15a5dfaf"
+      sha256 "c13d4048a5ded834ab759c6d32837f4aa833a6d10737307c2f49013ec7b54553"
 
       resource "kls-broker" do
         url "https://github.com/Vulnesis/keleustes/releases/download/v#{Keleustes.version}/kls-broker-linux-amd64"
-        sha256 "050400330d7be7f8e8620b8962afe61651cb668f2e45a110f0cf954dfa2fe401"
+        sha256 "edb29da6f34ca9fa324212f57db19685331ecbb0aecfaae62ed2a9ef1d800112"
       end
     end
   end
