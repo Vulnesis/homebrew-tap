@@ -3,7 +3,7 @@
 class Vulnesis < Formula
   desc "Scan dependencies, code, secrets, IaC and containers, and query the Vulnesis VDB"
   homepage "https://github.com/Vulnesis/cli"
-  version "0.2.10"
+  version "0.2.11"
   license "AGPL-3.0-only"
   # The CLI was the vulnetix formula up to 4.27.0 and restarted at 0.0.1 as
   # vulnesis (formula_renames.json moves existing installs here). The scheme
@@ -13,22 +13,22 @@ class Vulnesis < Formula
   on_macos do
     on_arm do
       url "https://github.com/Vulnesis/cli/releases/download/v#{version}/vulnesis-darwin-arm64"
-      sha256 "75ad5cb37de29e7c212e13a79638cbf2784fe43db8d3d685741e954c159bd711"
+      sha256 "6314130a1bc639ea5e73785231848d34fe82bdbb2a46a5c5698af11ec77c1ae4"
     end
     on_intel do
       url "https://github.com/Vulnesis/cli/releases/download/v#{version}/vulnesis-darwin-amd64"
-      sha256 "43ecc28133455ba14ae5f514c3e33d34b679a372dc3baa8cbb7670441472f2de"
+      sha256 "3af8ecba6fccc3ecc2b9e82dc6843804de4f3960231cd2e5978bad1a7fee5433"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/Vulnesis/cli/releases/download/v#{version}/vulnesis-linux-arm64"
-      sha256 "fa30cf227b4bcd8fc40497d88c6bb45e98e54bf8a7d28950259cf5988dcbd835"
+      sha256 "55de831d4cb24a73e7c08211c8552eac5cd3768fdaaf0bb68162974f6ba88b21"
     end
     on_intel do
       url "https://github.com/Vulnesis/cli/releases/download/v#{version}/vulnesis-linux-amd64"
-      sha256 "020e57f0ea75631e204c22f97842e1e2f97ff4e92b380374d7ce322412ff1482"
+      sha256 "48ebbdbb8c5d8969bc0fec7d073beb615f14b63bcdbae25492ca870054065e56"
     end
   end
 
