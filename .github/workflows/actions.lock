@@ -16,10 +16,10 @@ workflows:
         - 'aquasecurity/trivy-action@v0.36.0'
         - 'astral-sh/setup-uv@v10.4.2'
         - 'google/osv-scanner-action@v2.7.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/vulnesis.yml':
         - 'actions/checkout@v7.0.1'
-        - 'vulnesis/cli@v0.2.11'
+        - 'vulnesis/cli@v0.2.18'
 dependencies:
     'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8':
         ref: 'v4.2.2'
@@ -104,9 +104,9 @@ dependencies:
         commit: 'sha1-32d3cd482bdadfb38b186c0ad1b031902d55d932'
         owner_id: 1342004
         repo_id: 736073144
-    'ruby/setup-ruby@v1.348.0':
-        ref: 'v1.348.0'
-        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
+    'ruby/setup-ruby@v1.349.0':
+        ref: 'v1.349.0'
+        commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
         owner_id: 210414
         repo_id: 231208785
     'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab':
@@ -114,9 +114,9 @@ dependencies:
         commit: 'sha1-881c63bd87e38389154debd8331404ce7ca8a3ab'
         owner_id: 71096353
         repo_id: 351211695
-    'vulnesis/cli@v0.2.11':
-        ref: 'v0.2.11'
-        commit: 'sha1-1c1b47f0f29fd5f92de8216ef1d3f8741cc25bd2'
+    'vulnesis/cli@v0.2.18':
+        ref: 'v0.2.18'
+        commit: 'sha1-dd827c7b6a1243f0cd02968b372ef29a9a707ac2'
         owner_id: 358230047
         repo_id: 809336204
         uses:
