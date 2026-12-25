@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   follow:
-    runs-on: [self-hosted, vulnesis-cf-small]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
